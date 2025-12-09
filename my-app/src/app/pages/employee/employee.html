@@ -1,0 +1,60 @@
+<div class="container">
+
+  <h1 class="header">Employee Dashboard</h1>
+
+  <!-- EMPLOYEE FORM -->
+  <div class="form-card">
+    <h2>{{ isEdit ? "Update Employee" : "Add New Employee" }}</h2>
+
+    <form (ngSubmit)="onSubmit()">
+
+      <input type="text" placeholder="Name" [(ngModel)]="employee.name" name="name" required>
+      <input type="email" placeholder="Email" [(ngModel)]="employee.email" name="email" required>
+      <input type="text" placeholder="Department" [(ngModel)]="employee.department" name="department" required>
+      <input type="number" placeholder="Salary" [(ngModel)]="employee.salary" name="salary" required>
+
+      <button type="submit" class="btn-primary">
+        {{ isEdit ? "Update Employee" : "Add Employee" }}
+      </button>
+
+      <button type="button" class="btn-secondary" (click)="resetForm()">
+        Reset
+      </button>
+
+    </form>
+  </div>
+
+  <!-- EMPLOYEES TABLE -->
+  <div class="table-card">
+    <h2>All Employees</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.department }}</td>
+          <td>{{ emp.salary }}</td>
+          <td>
+            <button class="edit-btn" (click)="editEmployee(emp)">Edit</button>
+            <button class="delete-btn" (click)="deleteEmployee(emp.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
